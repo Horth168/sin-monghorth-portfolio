@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline — Sin Mong Horth</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07090C">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    :root{color-scheme:dark light;--bg:#07090C;--text:#EEF0F6;--muted:#9EA5B8;--line:rgba(255,255,255,.12);--a:#04FFFB;--b:#00A3FF}
+    @media (prefers-color-scheme:light){:root{--bg:#F5F6FA;--text:#0B0D14;--muted:#535A6D;--line:rgba(12,14,24,.12);--a:#0891B2;--b:#0369A1}}
+    *{box-sizing:border-box;margin:0}
+    body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(50% 40% at 50% 30%,rgba(4,255,251,.12),transparent 70%)}
+    main{max-width:440px;display:grid;justify-items:center;gap:18px}
+    .code{font:800 clamp(88px,26vw,150px)/.9 system-ui,sans-serif;letter-spacing:-.06em;background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+    svg{width:56px;height:56px;color:var(--text)}
+    h1{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+    p{color:var(--muted)}
+    .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+    a,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
+    .p{border:0;color:#001417;background:linear-gradient(120deg,var(--a),var(--b))}
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="12 12 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04FFFB"/><stop offset="1" stop-color="#0094FF"/></linearGradient></defs><path d="M18 14v36M46 14v36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M18 38h10l8-12h10" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>You're offline</h1>
+    <p>This page isn't saved on your device yet. Check your connection — the pages you've already opened still work.</p>
+    <div class="row"><button class="p" onclick="location.reload()">Try again</button><a href="/">Go home</a></div>
+  </main>
+</body>
+</html>
