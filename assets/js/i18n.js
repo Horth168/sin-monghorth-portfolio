@@ -372,7 +372,13 @@
   function go(code) {
     if (code === LANG) return;
     set(code);
-    const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u);
+    // Drop ?lang and any #section, then do a real reload from the top.
+    // (Replacing a URL that only differs by its #hash just scrolls, it never reloads.)
+    const u = new URL(location.href); u.searchParams.delete("lang"); u.hash = "";
+    history.replaceState(null, "", u.pathname + u.search);
+    try { history.scrollRestoration = "manual"; } catch {}
+    scrollTo(0, 0);
+    location.reload();
   }
 
   function addSwitch() {
