@@ -642,10 +642,14 @@
     const ti = tabsA.findIndex((a) => a.dataset.tab === tabId);
     tabsA.forEach((a, i) => a.classList.toggle("is-active", i === ti));
     if (ti > -1) tabInd.style.transform = `translateX(${ti * 100}%)`;
+    $$("#mobileMenu nav a").forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
     movePill();
   }
   $$(".nav-links a")[0].classList.add("is-active");
   $$("a", tabbar)[0].classList.add("is-active");
+  $("#mobileMenu nav a")?.classList.add("is-active");
+  const mmMail = $(".mm-mail");
+  if (mmMail && SITE.email) { mmMail.hidden = false; mmMail.textContent = SITE.email; mmMail.href = "mailto:" + SITE.email; }
 
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
@@ -659,6 +663,7 @@
     menuBtn.setAttribute("aria-expanded", isOpen);
     menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     document.body.style.overflow = isOpen ? "hidden" : "";
+    document.body.classList.toggle("menu-open", isOpen);
     if (isOpen) nav.classList.remove("is-hidden");
   }
   menuBtn.addEventListener("click", () => toggleMenu());
