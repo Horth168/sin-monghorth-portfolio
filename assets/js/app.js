@@ -907,15 +907,18 @@
   if ("serviceWorker" in navigator && location.protocol !== "file:" && swEnabled) {
     addEventListener("load", async () => {
       try {
+        // Reload only when the visitor taps "Refresh" on an update — never on the
+        // first visit, when the worker simply starts controlling the page.
+        let userAskedRefresh = false;
         const reg = await navigator.serviceWorker.register("/sw.js");
-        const promptUpdate = (w) => toast("A new version is available.", { label: "Refresh", onClick: () => w.postMessage({ type: "SKIP_WAITING" }) });
+        const promptUpdate = (w) => toast("A new version is available.", { label: "Refresh", onClick: () => { userAskedRefresh = true; w.postMessage({ type: "SKIP_WAITING" }); } });
         if (reg.waiting && navigator.serviceWorker.controller) promptUpdate(reg.waiting);
         reg.addEventListener("updatefound", () => {
           const w = reg.installing;
           w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) promptUpdate(w); });
         });
         let refreshing = false;
-        navigator.serviceWorker.addEventListener("controllerchange", () => { if (!refreshing) { refreshing = true; location.reload(); } });
+        navigator.serviceWorker.addEventListener("controllerchange", () => { if (userAskedRefresh && !refreshing) { refreshing = true; location.reload(); } });
         setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
       } catch {}
     });
