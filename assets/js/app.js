@@ -7,6 +7,11 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const root = document.documentElement;
+  const I18N = window.I18N || { t: (x) => x, applyPage() {}, applyData() {}, addSwitch() {} };
+  const t = I18N.t;
+  I18N.applyData();
+  I18N.applyPage();
+  I18N.addSwitch();
   const SITE = window.SITE || {};
   const PROJECTS = window.PROJECTS || [];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +53,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("is-shown"), action ? 10000 : 2600);
   }
 
-  async function copyText(text, label = "Copied") {
+  async function copyText(text, label = t("Copied")) {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -143,9 +148,9 @@
 
     ticketnest: () => `
       <div class="mock-scale"><div class="mock-stage" data-depth>
-        <div class="m-browser" style="left:5%;top:12%;width:70%;aspect-ratio:1200/656">
+        <div class="m-browser" style="left:4%;top:11%;width:70%;aspect-ratio:1200/790">
           <div class="bar"><i></i><i></i><i></i><span>ticketnest-web.onrender.com</span></div>
-          ${img("assets/img/projects/ticketnest-cover.webp", "TicketNest brand artwork")}
+          ${img("assets/img/projects/shot-ticketnest-home.webp", "Real screenshot of the TicketNest home page", 'style="object-position:top"')}
         </div>
         <div class="m-phone float-y" style="right:6%;top:14%;width:27%;z-index:2">
           <div class="screen" style="background:#0F0C24">
@@ -164,7 +169,7 @@
             </div>
           </div>
         </div>
-      </div></div>${badge("Phone screen illustrative")}`,
+      </div></div>${badge("Website: real screenshot · checkout phone: illustrative")}`,
 
     iceq: () => `
       <div class="mock-scale"><div class="mock-stage iq" data-depth>
@@ -182,20 +187,10 @@
           </div>
         </div>
         <div class="m-phone float-y" style="right:6%;top:7%;width:27%;z-index:2">
-          <div class="screen" style="background:#F4F5F7">
-            <div class="ui" style="color:#0A0A0B">
-              <div class="ui-top"><span class="ui-h" style="letter-spacing:.08em">ICEQ</span><span class="ui-chip" style="background:#0A0A0B;color:#8FD6F5">Bag · 2</span></div>
-              <div class="ui-pad"><div class="ui-card iq-pdp">${img("assets/img/projects/iceq-j1-red.webp", "", 'style="width:100%;height:100%;object-fit:cover"')}</div></div>
-              <div class="ui-pad" style="margin-top:6px"><b style="font-size:9px">Air Jordan 1 Low</b><div style="font-size:6.5px;opacity:.6;margin-top:2px">Gym Red · In stock</div>
-                <div style="display:flex;gap:4px;margin-top:5px">${["#C8102E", "#9ED9C5", "#1E3A8A", "#E9E4DA"].map((c, i) => `<i style="width:11px;height:11px;border-radius:50%;background:${c};box-shadow:0 0 0 ${i ? 0 : 1.5}px #fff,0 0 0 ${i ? 0 : 2.5}px #0A0A0B"></i>`).join("")}</div>
-                <div style="display:flex;gap:4px;margin-top:6px">${["40", "41", "42", "43"].map((s, i) => `<span class="ui-chip" style="background:${i === 1 ? "#0A0A0B" : "#E3E5EA"};color:${i === 1 ? "#fff" : "#333"}">${s}</span>`).join("")}</div>
-              </div>
-              <div class="ui-btn" style="background:#0A0A0B;color:#fff">Add to bag</div>
-            </div>
-          </div>
+          <div class="screen">${img("assets/img/projects/shot-iceq-product-phone.webp", "Real screenshot of the IceQ Sole product page on a phone", 'style="width:100%;height:100%;object-fit:cover;object-position:top"')}</div>
         </div>
         <div class="iq-toast"><img src="assets/img/projects/khqr-mark.webp" alt=""><div><b>Payment received</b><small>KHQR · order confirmed automatically</small></div><span>✓</span></div>
-      </div></div>${badge("Illustrative mockup · real catalogue photos from the store")}`,
+      </div></div>${badge("Phone: real screenshot · storefront: illustrative with store photos")}`,
 
     lagom: () => `
       <div class="mock-scale"><div class="mock-stage" data-depth style="background:radial-gradient(90% 80% at 30% 20%, rgba(197,139,80,.22), transparent 60%)">
@@ -289,9 +284,9 @@
             ${FM_BOXES.map(([x, y, w, h, m, c], i) => `<div class="fm-box ${m ? "ok" : "no"}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${i * 0.35}s"><span>${m ? "Mask" : "No Mask"} ${c}%</span></div>`).join("")}
           </div>
         </div>
-        <div class="m-desktop float-y" style="right:4%;top:14%;width:34%;aspect-ratio:1000/1200;z-index:2">
-          <div class="fm-bar"><span>Result · image</span></div>
-          ${img("assets/img/projects/fm-portrait-detect.webp", "Single face labelled Mask", 'style="width:100%;height:calc(100% - 20px);object-fit:cover;object-position:50% 38%"')}
+        <div class="m-desktop float-y" style="right:3%;top:16%;width:40%;aspect-ratio:600/470;z-index:2">
+          <div class="fm-bar"><i class="fm-rec"></i><span>Real test · my webcam</span></div>
+          ${img("assets/img/projects/fm-real-webcam-mixed.webp", "Real webcam test from the thesis: one person with a mask, two without", 'style="width:100%;height:calc(100% - 20px);object-fit:cover"')}
         </div>
         <div class="fm-stats">
           <div><b>5</b><small>faces</small></div><div><b class="g">4</b><small>mask</small></div><div><b class="r">1</b><small>no mask</small></div>
@@ -300,7 +295,7 @@
           <span class="fc-icon" style="background:linear-gradient(135deg,#A855F7,#7C3AED)"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM6 10v5c3 2 9 2 12 0v-5"/></svg></span>
           <div><b>Graduation thesis</b><small>Tianjin University · 2023</small></div>
         </div>
-      </div></div>${badge("Illustrative · Unsplash photos, labels drawn to show the output")}`;
+      </div></div>${badge("Left: illustration · Right: real webcam test from the repo")}`;
 
   // Deterministic decorative QR-style pattern (not a real payment code).
   function qr(n = 21) {
@@ -324,7 +319,7 @@
   const fitMocks = (scope = document) => $$(".project-visual", scope).forEach((v) => fitObs.observe(v));
 
   /* ---------------- Projects ---------------- */
-  const STATUS = { live: "Live", released: "Released", "in-development": "In development", thesis: "Thesis · Completed", concept: "Concept" };
+  const STATUS = { live: t("Live"), released: t("Released"), "in-development": t("In development"), thesis: t("Thesis · Completed"), concept: t("Concept") };
   const projWrap = $("#projects");
   projWrap.innerHTML = PROJECTS.map((p, i) => {
     const flip = p.featured && PROJECTS.filter((x, j) => x.featured && j < i).length % 2 === 1;
@@ -342,8 +337,8 @@
         <p class="project-summary">${esc(p.summary)}</p>
         <ul class="stack" aria-label="Technologies">${p.stack.slice(0, p.featured ? 8 : 6).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
         <div class="project-actions">
-          <button class="btn btn-primary magnetic" data-open="${esc(p.id)}">Case study ${STROKE.arrow}</button>
-          ${p.live ? `<a class="btn btn-ghost" ${ext(p.live)}>Live demo ${STROKE.ext}</a>` : ""}
+          <button class="btn btn-primary magnetic" data-open="${esc(p.id)}">${t("Case study")} ${STROKE.arrow}</button>
+          ${p.live ? `<a class="btn btn-ghost" ${ext(p.live)}>${t("Live demo")} ${STROKE.ext}</a>` : ""}
           ${p.repo ? `<a class="btn btn-ghost" ${ext(p.repo)} aria-label="${esc(p.title)} on GitHub">${STROKE.gh} GitHub</a>` : ""}
         </div>
       </div>
@@ -370,7 +365,7 @@
     </article>`).join("") + `
     <a class="arch arch-all reveal" href="https://github.com/Horth168?tab=repositories" target="_blank" rel="noopener noreferrer">
       <span class="project-cat">GitHub</span>
-      <h4>Browse all repositories ↗</h4>
+      <h4>${t("Browse all repositories ↗")}</h4>
       <p>University labs, bots, experiments and everything else I've published on github.com/Horth168.</p>
     </a>`;
 
@@ -383,8 +378,8 @@
     const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
     const next = PROJECTS[(idx + 1) % PROJECTS.length];
     const gallery = (p.gallery || []).map((g) => {
-      const tall = /nexcv-(aurum|meridian|cobalt|executive|nova|atlas)/.test(g.src);
-      const wide = /tpo-demo|banner|cover|facemask-team|fm-selfie|fm-friends|iceq-court/.test(g.src);
+      const tall = /nexcv-(aurum|meridian|cobalt|executive|nova|atlas)|-phone\./.test(g.src);
+      const wide = /tpo-demo|banner|cover|facemask-team|fm-selfie|fm-friends|fm-real-app|iceq-court|shot-ticketnest-home|shot-iceq-home/.test(g.src);
       return `<figure class="${tall ? "tall" : ""} ${wide ? "wide" : ""}">${img(g.src, g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
     }).join("");
     caseInner.innerHTML = `
@@ -398,21 +393,22 @@
         <h2 class="case-title" id="case-title">${esc(p.title)}</h2>
         <p class="case-tagline">${esc(p.tagline)}</p>
         <div class="case-links">
-          ${p.live ? `<a class="btn btn-primary" ${ext(p.live)}>Open live demo ${STROKE.ext}</a>` : ""}
-          ${p.repo ? `<a class="btn ${p.live ? "btn-ghost" : "btn-primary"}" ${ext(p.repo)}>${STROKE.gh} View on GitHub</a>` : ""}
+          ${p.live ? `<a class="btn btn-primary" ${ext(p.live)}>${t("Open live demo")} ${STROKE.ext}</a>` : ""}
+          ${p.repo ? `<a class="btn ${p.live ? "btn-ghost" : "btn-primary"}" ${ext(p.repo)}>${STROKE.gh} ${t("View on GitHub")}</a>` : ""}
         </div>
         <div class="case-grid">
-          <section class="case-block wide"><h3>01 · Overview</h3><p>${esc(p.overview)}</p></section>
-          <section class="case-block"><h3>02 · Problem & objective</h3><p>${esc(p.problem)}</p></section>
-          <section class="case-block"><h3>03 · Solution</h3><p>${esc(p.solution)}</p></section>
-          <section class="case-block wide"><h3>04 · Key features</h3><ul class="feature-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></section>
-          <section class="case-block wide"><h3>05 · Technologies</h3><ul class="stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>
-          <section class="case-block wide"><h3>06 · Product visuals</h3>
+          ${window.LANG === "km" ? `<p class="case-note case-lang">${t("The details below are in English.")}</p>` : ""}<section class="case-block wide"><h3>${t("01 · Overview")}</h3><p>${esc(p.overview)}</p></section>
+          <section class="case-block"><h3>${t("02 · Problem & objective")}</h3><p>${esc(p.problem)}</p></section>
+          <section class="case-block"><h3>${t("03 · Solution")}</h3><p>${esc(p.solution)}</p></section>
+          ${p.facts ? `<section class="case-block wide"><h3>${t("From the training script")}</h3><div class="case-facts">${p.facts.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join("")}</div></section>` : ""}
+          <section class="case-block wide"><h3>${t("04 · Key features")}</h3><ul class="feature-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></section>
+          <section class="case-block wide"><h3>${t("05 · Technologies")}</h3><ul class="stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>
+          <section class="case-block wide"><h3>${t("06 · Product visuals")}</h3>
             ${gallery ? `<div class="gallery">${gallery}</div>` : ""}
             <p class="case-note">${p.illustrativeOnly ? "No screenshots are published in this repository, so the interface above is an illustrative mockup drawn for this portfolio." : "Images come from the project's public repository. Interfaces drawn inside device frames are illustrative mockups, marked on the image."}</p>
             ${p.note ? `<p class="case-note">${esc(p.note)}</p>` : ""}
           </section>
-          <section class="case-block wide"><h3>07 · Links</h3>
+          <section class="case-block wide"><h3>${t("07 · Links")}</h3>
             <div class="case-links" style="margin-top:0">
               ${p.repo ? `<a class="text-link" ${ext(p.repo)}>${esc(p.repo.replace("https://", ""))} ↗</a>` : ""}
               ${p.live ? `<a class="text-link" ${ext(p.live)}>${esc(p.live.replace("https://", ""))} ↗</a>` : '<span class="text-link">No public live demo yet</span>'}
@@ -420,8 +416,8 @@
           </section>
         </div>
         <nav class="case-nav" aria-label="Other projects">
-          <button data-go="${idx - 1}"><small>← Previous</small><b>${esc(prev.title)}</b></button>
-          <button data-go="${idx + 1}"><small>Next →</small><b>${esc(next.title)}</b></button>
+          <button data-go="${idx - 1}"><small>${t("← Previous")}</small><b>${esc(prev.title)}</b></button>
+          <button data-go="${idx + 1}"><small>${t("Next →")}</small><b>${esc(next.title)}</b></button>
         </nav>
       </div>`;
     caseInner.scrollTop = 0;
@@ -549,8 +545,8 @@
 
   /* ---------------- Contact ---------------- */
   const channels = [];
-  if (SITE.email) channels.push({ icon: "mail", title: "Email", sub: SITE.email, href: `mailto:${SITE.email}`, copy: SITE.email });
-  if (SITE.messengerUrl) channels.push({ icon: "messenger", title: "Messenger", sub: "Fastest way to reach me", href: SITE.messengerUrl });
+  if (SITE.email) channels.push({ icon: "mail", title: t("Email"), sub: SITE.email, href: `mailto:${SITE.email}`, copy: SITE.email });
+  if (SITE.messengerUrl) channels.push({ icon: "messenger", title: "Messenger", sub: t("Fastest way to reach me"), href: SITE.messengerUrl });
   (SITE.socials || []).forEach((s) => channels.push({ icon: s.id, title: s.label, sub: s.handle, href: s.url, copy: s.url }));
   $("#channels").innerHTML = channels.map((c, i) => `
     <div class="channel reveal" style="--d:${i * 0.05}s">
@@ -560,18 +556,20 @@
     </div>`).join("");
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copy]");
-    if (b) copyText(b.dataset.copy, b.dataset.copy.includes("@") && !b.dataset.copy.startsWith("http") ? "Email copied" : "Link copied");
+    if (b) copyText(b.dataset.copy, b.dataset.copy.includes("@") && !b.dataset.copy.startsWith("http") ? t("Email copied") : t("Link copied"));
   });
 
   const form = $("#contactForm"), formStatus = $("#formStatus"), sendBtn = $("#sendBtn");
   $("#formNote").textContent = SITE.formEndpoint
-    ? "Your message is sent securely. I never share your details."
-    : "No inbox is connected yet: sending copies your message and opens Messenger so you can paste it.";
+    ? t("Your message is sent securely. I never share your details.")
+    : SITE.email
+      ? t("Sending opens your email app with the message ready to go.")
+      : t("No inbox is connected yet: sending copies your message and opens Messenger so you can paste it.");
   const rules = {
-    name: (v) => (v.trim().length < 2 ? "Please enter your name." : ""),
-    email: (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Please enter a valid email address." : ""),
-    subject: (v) => (v.trim().length < 3 ? "Add a short subject (3+ characters)." : ""),
-    message: (v) => (v.trim().length < 10 ? "Tell me a little more (10+ characters)." : ""),
+    name: (v) => (v.trim().length < 2 ? t("Please enter your name.") : ""),
+    email: (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? t("Please enter a valid email address.") : ""),
+    subject: (v) => (v.trim().length < 3 ? t("Add a short subject (3+ characters).") : ""),
+    message: (v) => (v.trim().length < 10 ? t("Tell me a little more (10+ characters).") : ""),
   };
   function check(el) {
     const msg = rules[el.name] ? rules[el.name](el.value) : "";
@@ -600,23 +598,23 @@
         const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         if (!r.ok) throw new Error("Request failed");
         formStatus.classList.add("ok");
-        formStatus.textContent = "Thank you — your message was sent. I'll get back to you soon.";
+        formStatus.textContent = t("Thank you — your message was sent. I'll get back to you soon.");
         form.reset();
       } else if (SITE.email) {
         const body = `Hi Horth,\n\n${data.message}\n\n— ${data.name} (${data.email})`;
         window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
         formStatus.classList.add("ok");
-        formStatus.innerHTML = `Your email app should open with the message ready — just press send. Nothing opened? Write to <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.`;
+        formStatus.innerHTML = `${t("Your email app should open with the message ready — just press send. Nothing opened? Write to")} <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.`;
       } else {
         const text = `Hi Horth,\n\n${data.message}\n\n— ${data.name} (${data.email})\nSubject: ${data.subject}`;
-        await copyText(text, "Message copied");
+        await copyText(text, t("Message copied"));
         formStatus.classList.add("ok");
-        formStatus.innerHTML = `Your message is copied. <a ${ext(SITE.messengerUrl)}>Open Messenger</a> and paste it to send.`;
+        formStatus.innerHTML = `${t("Your message is copied.")} <a ${ext(SITE.messengerUrl)}>${t("Open Messenger")}</a> ${t("and paste it to send.")}`;
         window.open(SITE.messengerUrl, "_blank", "noopener");
       }
     } catch {
       formStatus.classList.add("bad");
-      formStatus.innerHTML = `Sorry, that didn't go through. Please try again, or message me on <a ${ext(SITE.messengerUrl || "https://www.facebook.com/Monghorth")}>Messenger</a>.`;
+      formStatus.innerHTML = `${t("Sorry, that didn't go through. Please try again, or message me on")} <a ${ext(SITE.messengerUrl || "https://www.facebook.com/Monghorth")}>Messenger</a>.`;
     } finally {
       sendBtn.classList.remove("is-loading");
     }

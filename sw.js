@@ -1,6 +1,6 @@
 /* Service worker — Sin Mong Horth portfolio
    Bump VERSION on every deploy that changes cached files. */
-const VERSION = "smh-v1.2.0";
+const VERSION = "smh-v1.3.0";
 const CORE = `${VERSION}-core`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "/favicon.svg",
   "/apple-touch-icon.png",
   "/assets/css/main.css",
+  "/assets/js/i18n.js",
   "/assets/js/data.js",
   "/assets/js/app.js",
   "/assets/img/profile.webp",
@@ -67,6 +68,7 @@ self.addEventListener("fetch", (event) => {
 
   // Never cache the GitHub API (live repo count).
   if (url.hostname === "api.github.com") return;
+  if (url.pathname.startsWith("/_vercel/")) return; // analytics: always network
 
   const sameOrigin = url.origin === self.location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);

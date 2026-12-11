@@ -50,6 +50,8 @@ Everything you will normally change lives in **`assets/js/data.js`**:
 - **Availability pill** — `SITE.availability` (`enabled`, `state`: `available` / `limited` / `neutral`, `label`).
 - **Download CV** — put your PDF at `assets/cv.pdf` and set `SITE.cvUrl: "/assets/cv.pdf"`. The buttons stay hidden until then.
 - **Contact form** — the form validates the message and opens the visitor's email app with it addressed to `SITE.email`. To receive messages without the email app, create a free form endpoint (e.g. Formspree) and set `SITE.formEndpoint`.
+- **Languages** — English and Khmer (ខ្មែរ). The switch is in the top bar and the phone menu. All Khmer text lives in `assets/js/i18n.js`. It is a draft, so edit any line there to improve the wording. Anything without a Khmer entry stays in English, including the long case-study details.
+- **Visitor statistics** — the page loads Vercel Web Analytics on the live site only. Turn it on once in Vercel → your project → **Analytics** → **Enable**. It uses no cookies.
 - **Typing roles** — `SITE.roles`.
 
 After changing cached files, bump `VERSION` in `sw.js` so installed apps pick up the update (visitors see a "Refresh" prompt).
