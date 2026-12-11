@@ -27,7 +27,7 @@ window.SITE = {
      formEndpoint: a form service URL that accepts POST JSON (e.g. Formspree:
      "https://formspree.io/f/xxxxxxx"). Empty = the form prepares your message,
      copies it, and opens Facebook Messenger so the visitor can send it. */
-  email: "",
+  email: "monghorth@gmail.com",
   formEndpoint: "",
   messengerUrl: "https://m.me/Monghorth",
 
@@ -165,12 +165,14 @@ window.PROJECTS = [
     stack: ["React 18", "Vite", "Tailwind CSS", "PWA", "FastAPI", "PostgreSQL (Neon)", "Cloudflare R2", "Recharts", "Telegram Bot API", "Docker"],
     repo: "https://github.com/Horth168/iceq-sole",
     live: "https://iceq-sole-store.onrender.com",
-    cover: "assets/img/projects/iceq-cover.webp",
+    cover: "assets/img/projects/iceq-hero.webp",
     gallery: [
-      { src: "assets/img/projects/iceq-running.webp", caption: "Store category image — Running" },
-      { src: "assets/img/projects/iceq-basketball.webp", caption: "Store category image — Basketball" },
-      { src: "assets/img/projects/iceq-retro.webp", caption: "Store category image — Retro" },
-      { src: "assets/img/projects/iceq-story.webp", caption: "Storefront story image" },
+      { src: "assets/img/projects/iceq-court.webp", caption: "Catalogue photo — Air Jordan 1 (store seed data)" },
+      { src: "assets/img/projects/iceq-j1-red.webp", caption: "Catalogue photo — Air Jordan 1 Low" },
+      { src: "assets/img/projects/iceq-dunk-mint.webp", caption: "Catalogue photo — Dunk Low" },
+      { src: "assets/img/projects/iceq-runner-blue.webp", caption: "Catalogue photo — running shoe" },
+      { src: "assets/img/projects/iceq-samba.webp", caption: "Catalogue photo — Samba OG" },
+      { src: "assets/img/projects/iceq-j4.webp", caption: "Catalogue photo — Jordan 4" },
     ],
     featured: true,
   },
@@ -283,7 +285,7 @@ window.PROJECTS = [
   {
     id: "facemask",
     title: "Face Mask Detection",
-    tagline: "My graduation thesis — real-time mask detection with deep learning.",
+    tagline: "My graduation thesis, built during COVID-19 — real-time mask detection with deep learning.",
     category: "Computer vision · Deep learning",
     status: "thesis",
     year: "2023",
@@ -294,7 +296,7 @@ window.PROJECTS = [
     overview:
       "A face mask detection system built with OpenCV, Keras/TensorFlow and deep learning. A face detector finds every face in the frame, then a MobileNetV2-based classifier labels each one Mask or No Mask with a confidence score. It runs on single images and real-time video, and a Streamlit web app lets anyone upload an image to test it.",
     problem:
-      "During the pandemic, checking mask use at entrances by hand was slow and inconsistent. An automatic checker had to be accurate yet light enough for low-power devices.",
+      "I built this while the world was living through COVID-19 and masks were required almost everywhere. Checking mask use at entrances by hand was slow and inconsistent. An automatic checker had to be accurate yet light enough for low-power devices.",
     solution:
       "Transfer learning on MobileNetV2 — a compact network designed for mobile and embedded hardware — trained on with-mask / without-mask images, combined with an OpenCV face detector. The trained model is also exported to ONNX so it can run outside TensorFlow.",
     features: [
@@ -309,12 +311,13 @@ window.PROJECTS = [
     stack: ["Python", "TensorFlow / Keras", "MobileNetV2", "OpenCV", "scikit-learn", "Streamlit", "ONNX"],
     repo: "https://github.com/Horth168/Face-Mask-Detection-Project",
     live: "",
-    cover: "assets/img/projects/facemask-group.webp",
+    cover: "assets/img/projects/fm-selfie-detect.webp",
     gallery: [
-      { src: "assets/img/projects/facemask-team.webp", caption: "Test result — group with masks" },
-      { src: "assets/img/projects/facemask-mixed.webp", caption: "Test result — mask and no mask in one frame" },
-      { src: "assets/img/projects/facemask-crowd.webp", caption: "Test result — crowd" },
-      { src: "assets/img/projects/facemask-single.webp", caption: "Test result — single face" },
+      { src: "assets/img/projects/fm-selfie-detect.webp", caption: "Illustration — Mask and No Mask in one frame (Unsplash photo, labels drawn)" },
+      { src: "assets/img/projects/fm-friends-detect.webp", caption: "Illustration — four faces, all masked (Unsplash photo, labels drawn)" },
+      { src: "assets/img/projects/fm-trio-detect.webp", caption: "Illustration — cloth and surgical masks (Unsplash photo, labels drawn)" },
+      { src: "assets/img/projects/facemask-team.webp", caption: "Real output from the repository — group with masks" },
+      { src: "assets/img/projects/facemask-mixed.webp", caption: "Real output from the repository — mask and no mask" },
     ],
     featured: false,
   },

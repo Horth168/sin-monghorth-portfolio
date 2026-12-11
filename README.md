@@ -49,7 +49,7 @@ Everything you will normally change lives in **`assets/js/data.js`**:
 - **Add / remove a project** — add or delete an object in `window.PROJECTS`. Only list **public** repositories. Use `status: "live" | "released" | "thesis" | "in-development"`, and only fill `live` with a URL that really works.
 - **Availability pill** — `SITE.availability` (`enabled`, `state`: `available` / `limited` / `neutral`, `label`).
 - **Download CV** — put your PDF at `assets/cv.pdf` and set `SITE.cvUrl: "/assets/cv.pdf"`. The buttons stay hidden until then.
-- **Contact form** — no inbox is connected yet: the form validates the message, copies it, and opens Messenger. To receive messages directly, create a free form endpoint (e.g. Formspree) and set `SITE.formEndpoint`. To show an email address, set `SITE.email`.
+- **Contact form** — the form validates the message and opens the visitor's email app with it addressed to `SITE.email`. To receive messages without the email app, create a free form endpoint (e.g. Formspree) and set `SITE.formEndpoint`.
 - **Typing roles** — `SITE.roles`.
 
 After changing cached files, bump `VERSION` in `sw.js` so installed apps pick up the update (visitors see a "Refresh" prompt).

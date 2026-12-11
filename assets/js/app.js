@@ -151,13 +151,13 @@
           <div class="screen" style="background:#0F0C24">
             <div class="ui" style="color:#fff">
               <div class="ui-top"><span class="ui-h">Checkout</span><span class="ui-chip" style="background:#2A2160;color:#C9B8FF">Held 10:00</span></div>
-              <div class="ui-pad"><div class="ui-card" style="aspect-ratio:4/3">${img("assets/img/projects/ticketnest-event-demo.webp", "Demo event artwork", 'style="width:100%;height:100%;object-fit:cover"')}</div></div>
-              <div class="ui-pad" style="margin-top:8px"><div class="ui-row"><span style="opacity:.7">VIP Standing</span><b>× 1</b></div></div>
+              <div class="ui-pad"><div class="ui-card" style="aspect-ratio:16/8">${img("assets/img/projects/ticketnest-event-demo.webp", "Demo event artwork", 'style="width:100%;height:100%;object-fit:cover"')}</div></div>
+              <div class="ui-pad" style="margin-top:5px"><div class="ui-row"><span style="opacity:.7">VIP Standing</span><b>× 1</b></div></div>
               <div class="ui-pad" style="margin-top:8px">
-                <div style="background:#fff;border-radius:10px;padding:8px;display:grid;justify-items:center;gap:4px;color:#111">
-                  <b style="font-size:8px;color:#E1232E">KHQR</b>
-                  <svg viewBox="0 0 21 21" width="58%" shape-rendering="crispEdges" aria-hidden="true">${qr()}</svg>
-                  <span style="font-size:6.5px;opacity:.6">Scan with any bank app</span>
+                <div class="khqr">
+                  <div class="khqr-head"><img src="assets/img/projects/khqr-wordmark-white.webp" alt="KHQR"></div>
+                  <div class="khqr-info"><span>TicketNest</span><b>45.00 <small>USD</small></b></div>
+                  <div class="khqr-code"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true">${qr(29)}</svg><img src="assets/img/projects/khqr-mark.webp" alt=""></div>
                 </div>
               </div>
               <div class="ui-btn" style="background:linear-gradient(120deg,#8B5CF6,#EC4899);color:#fff">Waiting for payment…</div>
@@ -167,29 +167,35 @@
       </div></div>${badge("Phone screen illustrative")}`,
 
     iceq: () => `
-      <div class="mock-scale"><div class="mock-stage" data-depth>
-        <div class="m-browser" style="left:5%;top:13%;width:62%;aspect-ratio:1400/980">
+      <div class="mock-scale"><div class="mock-stage iq" data-depth>
+        <div class="m-browser" style="left:4%;top:9%;width:66%;aspect-ratio:16/11.2;background:#0B0B0D">
           <div class="bar"><i></i><i></i><i></i><span>iceq-sole-store.onrender.com</span></div>
-          <div style="position:relative;height:calc(100% - 26px)">
-            ${img("assets/img/projects/iceq-cover.webp", "IceQ Sole storefront imagery", 'style="width:100%;height:100%;object-fit:cover"')}
-            <div style="position:absolute;left:6%;top:8%;background:#fff;border-radius:8px;padding:5px 8px"><img src="assets/img/projects/iceq-logo.svg" alt="IceQ Sole logo" style="width:84px"></div>
+          <div class="iq-shop">
+            <div class="iq-nav"><img src="assets/img/projects/iceq-logo.svg" alt="IceQ Sole logo"><span>Men</span><span>Women</span><span>Kids</span><span class="iq-lang">EN · ខ្មែរ</span></div>
+            <div class="iq-hero">
+              <div class="iq-copy"><small>NEW DROP · 2026</small><b>Built for<br>every step.</b><span class="iq-cta">Shop now</span></div>
+              <div class="iq-heroimg">${img("assets/img/projects/iceq-hero.webp", "Sneaker under an orange sunset light", 'class="iq-kb"')}</div>
+            </div>
+            <div class="iq-row">
+              ${[["iceq-j1-red", "Air Jordan 1 Low"], ["iceq-dunk-mint", "Dunk Low"], ["iceq-runner-blue", "Gel Runner"], ["iceq-samba", "Samba OG"]].map(([f, n]) => `<div class="iq-tile">${img("assets/img/projects/" + f + ".webp", "")}<span>${n}</span></div>`).join("")}
+            </div>
           </div>
         </div>
-        <div class="m-phone float-y" style="right:7%;top:10%;width:27%;z-index:2">
-          <div class="screen" style="background:#F6F7F9">
-            <div class="ui">
-              <div class="ui-top"><span class="ui-h" style="letter-spacing:.06em">ICEQ</span><span class="ui-chip" style="background:#0A0A0B;color:#8FD6F5">Bag · 2</span></div>
-              <div class="ui-pad"><div class="ui-card" style="aspect-ratio:1/.8">${img("assets/img/projects/iceq-running.webp", "", 'style="width:100%;height:100%;object-fit:cover"')}</div></div>
-              <div class="ui-pad" style="margin-top:6px"><b style="font-size:9px">Running</b><div style="display:flex;gap:4px;margin-top:5px">${["39", "40", "41", "42"].map((s, i) => `<span class="ui-chip" style="background:${i === 2 ? "#0A0A0B" : "#E7E9EE"};color:${i === 2 ? "#fff" : "#333"}">${s}</span>`).join("")}</div></div>
-              <div class="ui-pad ui-grid2" style="margin-top:8px">
-                <div class="ui-card" style="aspect-ratio:1">${img("assets/img/projects/iceq-basketball.webp", "", 'style="width:100%;height:100%;object-fit:cover"')}</div>
-                <div class="ui-card" style="aspect-ratio:1">${img("assets/img/projects/iceq-retro.webp", "", 'style="width:100%;height:100%;object-fit:cover"')}</div>
+        <div class="m-phone float-y" style="right:6%;top:7%;width:27%;z-index:2">
+          <div class="screen" style="background:#F4F5F7">
+            <div class="ui" style="color:#0A0A0B">
+              <div class="ui-top"><span class="ui-h" style="letter-spacing:.08em">ICEQ</span><span class="ui-chip" style="background:#0A0A0B;color:#8FD6F5">Bag · 2</span></div>
+              <div class="ui-pad"><div class="ui-card iq-pdp">${img("assets/img/projects/iceq-j1-red.webp", "", 'style="width:100%;height:100%;object-fit:cover"')}</div></div>
+              <div class="ui-pad" style="margin-top:6px"><b style="font-size:9px">Air Jordan 1 Low</b><div style="font-size:6.5px;opacity:.6;margin-top:2px">Gym Red · In stock</div>
+                <div style="display:flex;gap:4px;margin-top:5px">${["#C8102E", "#9ED9C5", "#1E3A8A", "#E9E4DA"].map((c, i) => `<i style="width:11px;height:11px;border-radius:50%;background:${c};box-shadow:0 0 0 ${i ? 0 : 1.5}px #fff,0 0 0 ${i ? 0 : 2.5}px #0A0A0B"></i>`).join("")}</div>
+                <div style="display:flex;gap:4px;margin-top:6px">${["40", "41", "42", "43"].map((s, i) => `<span class="ui-chip" style="background:${i === 1 ? "#0A0A0B" : "#E3E5EA"};color:${i === 1 ? "#fff" : "#333"}">${s}</span>`).join("")}</div>
               </div>
               <div class="ui-btn" style="background:#0A0A0B;color:#fff">Add to bag</div>
             </div>
           </div>
         </div>
-      </div></div>${badge("Phone screen illustrative · real store imagery")}`,
+        <div class="iq-toast"><img src="assets/img/projects/khqr-mark.webp" alt=""><div><b>Payment received</b><small>KHQR · order confirmed automatically</small></div><span>✓</span></div>
+      </div></div>${badge("Illustrative mockup · real catalogue photos from the store")}`,
 
     lagom: () => `
       <div class="mock-scale"><div class="mock-stage" data-depth style="background:radial-gradient(90% 80% at 30% 20%, rgba(197,139,80,.22), transparent 60%)">
@@ -272,32 +278,41 @@
       </div></div>${badge("Illustrative mockup — not a screenshot")}`,
   };
 
+  const FM_BOXES = [[57, 26, 31, 50, 0, "98.7"], [45, 28, 11, 21, 1, "97.4"], [24, 27, 10, 18, 1, "99.6"], [39, 12, 10, 16, 1, "99.2"], [57, 12, 9, 15, 1, "96.5"]];
   MOCK.facemask = () => `
-      <div class="mock-scale"><div class="mock-stage" data-depth>
-        <div class="m-desktop" style="left:5%;top:10%;width:64%;aspect-ratio:837/480">
-          <div style="display:flex;align-items:center;gap:6px;height:22px;padding:0 10px;background:#161925;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 9px/1 var(--f-mono);color:rgba(255,255,255,.6)">Output · detect_mask_image.py</span></div>
-          ${img("assets/img/projects/facemask-group.webp", "Face mask detection result on a group photo", 'style="width:100%;height:calc(100% - 22px);object-fit:cover"')}
+      <div class="mock-scale"><div class="mock-stage fm" data-depth>
+        <div class="m-desktop" style="left:4%;top:8%;width:66%;aspect-ratio:1200/880">
+          <div class="fm-bar"><i class="fm-rec"></i><span>Webcam · detect_mask_video.py</span><span class="fm-fps">FPS 24</span></div>
+          <div class="fm-view">
+            ${img("assets/img/projects/fm-selfie.webp", "Group photo with faces checked for masks")}
+            <div class="fm-scan"></div>
+            ${FM_BOXES.map(([x, y, w, h, m, c], i) => `<div class="fm-box ${m ? "ok" : "no"}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${i * 0.35}s"><span>${m ? "Mask" : "No Mask"} ${c}%</span></div>`).join("")}
+          </div>
         </div>
-        <div class="m-desktop float-y" style="right:5%;bottom:9%;width:50%;aspect-ratio:812/600;z-index:2">
-          <div style="display:flex;align-items:center;gap:6px;height:22px;padding:0 10px;background:#161925;border-bottom:1px solid rgba(255,255,255,.06)"><span style="font:500 9px/1 var(--f-mono);color:rgba(255,255,255,.6)">Mask / No Mask</span></div>
-          ${img("assets/img/projects/facemask-mixed.webp", "Detection result showing mask and no-mask faces", 'style="width:100%;height:calc(100% - 22px);object-fit:cover"')}
+        <div class="m-desktop float-y" style="right:4%;top:14%;width:34%;aspect-ratio:1000/1200;z-index:2">
+          <div class="fm-bar"><span>Result · image</span></div>
+          ${img("assets/img/projects/fm-portrait-detect.webp", "Single face labelled Mask", 'style="width:100%;height:calc(100% - 20px);object-fit:cover;object-position:50% 38%"')}
         </div>
-        <div class="float-card" style="opacity:1;transform:none;left:7%;bottom:9%;z-index:3">
+        <div class="fm-stats">
+          <div><b>5</b><small>faces</small></div><div><b class="g">4</b><small>mask</small></div><div><b class="r">1</b><small>no mask</small></div>
+        </div>
+        <div class="float-card" style="opacity:1;transform:none;right:5%;bottom:7%;z-index:3">
           <span class="fc-icon" style="background:linear-gradient(135deg,#A855F7,#7C3AED)"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM6 10v5c3 2 9 2 12 0v-5"/></svg></span>
           <div><b>Graduation thesis</b><small>Tianjin University · 2023</small></div>
         </div>
-      </div></div>${badge("Real test results from the repository")}`;
+      </div></div>${badge("Illustrative · Unsplash photos, labels drawn to show the output")}`;
 
   // Deterministic decorative QR-style pattern (not a real payment code).
-  function qr() {
+  function qr(n = 21) {
     let s = "", seed = 7;
+    const e = n - 7, c0 = Math.floor(n / 2) - 3, c1 = c0 + 6;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#111"/>`;
-    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
-      const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const inF = (x < 8 && y < 8) || (x >= e - 1 && y < 8) || (x < 8 && y >= e - 1) || (n > 21 && x >= c0 && x <= c1 && y >= c0 && y <= c1);
       if (!inF && rnd() > 0.52) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
     }
-    return s + finder(0, 0) + finder(14, 0) + finder(0, 14);
+    return s + finder(0, 0) + finder(e, 0) + finder(0, e);
   }
 
   /* Mockups are drawn on a fixed 600x412 canvas and scaled to fit their frame. */
@@ -369,7 +384,7 @@
     const next = PROJECTS[(idx + 1) % PROJECTS.length];
     const gallery = (p.gallery || []).map((g) => {
       const tall = /nexcv-(aurum|meridian|cobalt|executive|nova|atlas)/.test(g.src);
-      const wide = /tpo-demo|banner|cover|facemask-team/.test(g.src);
+      const wide = /tpo-demo|banner|cover|facemask-team|fm-selfie|fm-friends|iceq-court/.test(g.src);
       return `<figure class="${tall ? "tall" : ""} ${wide ? "wide" : ""}">${img(g.src, g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
     }).join("");
     caseInner.innerHTML = `
@@ -587,6 +602,11 @@
         formStatus.classList.add("ok");
         formStatus.textContent = "Thank you — your message was sent. I'll get back to you soon.";
         form.reset();
+      } else if (SITE.email) {
+        const body = `Hi Horth,\n\n${data.message}\n\n— ${data.name} (${data.email})`;
+        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+        formStatus.classList.add("ok");
+        formStatus.innerHTML = `Your email app should open with the message ready — just press send. Nothing opened? Write to <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.`;
       } else {
         const text = `Hi Horth,\n\n${data.message}\n\n— ${data.name} (${data.email})\nSubject: ${data.subject}`;
         await copyText(text, "Message copied");
