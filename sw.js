@@ -1,6 +1,6 @@
 /* Service worker — Sin Mong Horth portfolio
    Bump VERSION on every deploy that changes cached files. */
-const VERSION = "smh-v1.5.2";
+const VERSION = "smh-v1.5.3";
 const CORE = `${VERSION}-core`;
 const RUNTIME = `${VERSION}-runtime`;
 

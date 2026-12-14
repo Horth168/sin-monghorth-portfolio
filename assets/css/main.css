@@ -82,12 +82,11 @@ body {
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
-  overflow-x: hidden;
+  overflow-x: clip; /* clip (not hidden) so body never becomes its own scroll box */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   transition: background-color .5s var(--ease), color .5s var(--ease);
-  overscroll-behavior-y: none;
 }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
@@ -916,7 +915,7 @@ input, textarea { font: inherit; color: inherit; }
 .archive-list { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 560px) { .archive-list { grid-template-columns: 1fr; } }
 
-html { overflow-x: clip; }
+html { overflow-x: clip; overscroll-behavior-y: none; }
 
 /* ---------- KHQR payment card (TicketNest) ---------- */
 .khqr { position: relative; background: #fff; border-radius: 9px; overflow: hidden; color: #1a1a1a; box-shadow: 0 8px 22px -10px rgba(0,0,0,.6); }
